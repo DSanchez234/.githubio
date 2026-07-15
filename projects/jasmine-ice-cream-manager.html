@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jasmine Ice Cream Manager — Dennis Sanchez</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="wrap">
+
+  <div style="padding-top: 32px;">
+    <a href="../index.html" class="back-link">← Back to résumé</a>
+  </div>
+
+  <header class="detail-hero">
+    <div class="eyebrow">project · case study · log #002</div>
+    <h1>Jasmine Ice Cream Manager</h1>
+    <p class="tagline">A ground-up business management system built for a real family
+       ice cream and Mexican dessert truck — inventory, costing, sales, reporting, and an
+       ITSM-style IT ticketing system, all in one local tool.</p>
+    <div class="tag-row" style="margin-top:18px;">
+      <span class="tag">Python</span>
+      <span class="tag">Streamlit</span>
+      <span class="tag">SQLite</span>
+      <span class="tag">Pandas</span>
+      <span class="tag">Plotly</span>
+      <span class="tag">ReportLab</span>
+      <span class="tag">ITSM</span>
+    </div>
+  </header>
+
+  <section>
+    <div class="section-head"><h2>Why it exists</h2></div>
+    <p>The business was tracking ingredient costs, margins, and sales across a mix of paper
+       notes, spreadsheets, and memory — workable, but with no single source of truth and no way
+       to see whether a price change actually held up against ingredient cost swings. Separately,
+       day-to-day equipment issues (freezers, the POS system, the GPS tracker, the truck's
+       generator) were being handled ad hoc, with no record of what broke, how often, or how long
+       it took to fix.</p>
+    <p>This system replaces both with one local tool: a real costing engine that ties recipes to
+       live ingredient prices, and a proper IT ticketing workflow modeled on how actual help desks
+       track incidents and resolution time.</p>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>Architecture</h2></div>
+    <p>A Streamlit front end talks to a set of single-purpose Python modules, each owning one
+       piece of business logic, all reading and writing a single local SQLite database. No
+       module reaches into another's tables directly. everything goes through its owning
+       module's functions.</p>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 700 220" xmlns="http://www.w3.org/2000/svg" width="100%" style="max-width:640px; display:block; margin:0 auto;">
+        <style>
+          .box { fill: white; stroke: var(--border); stroke-width: 1.5; }
+          .box-primary { fill: var(--primary); }
+          .lbl { font-family: 'IBM Plex Mono', monospace; font-size: 12px; fill: var(--ink); }
+          .lbl-inv { fill: white; }
+          .sub { font-family: 'IBM Plex Mono', monospace; font-size: 10px; fill: var(--muted); }
+          .arrow { stroke: var(--muted); stroke-width: 1.5; marker-end: url(#arrowhead); fill: none; }
+        </style>
+        <defs>
+          <marker id="arrowhead" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="var(--muted)" />
+          </marker>
+        </defs>
+
+        <rect x="20" y="20" width="200" height="50" rx="5" class="box box-primary"/>
+        <text x="120" y="42" text-anchor="middle" class="lbl lbl-inv">Streamlit UI</text>
+        <text x="120" y="58" text-anchor="middle" class="sub" fill="white" opacity="0.85">8 pages</text>
+
+        <rect x="20" y="95" width="660" height="50" rx="5" class="box"/>
+        <text x="350" y="117" text-anchor="middle" class="lbl">Python modules</text>
+        <text x="350" y="133" text-anchor="middle" class="sub">inventory · pricing · sales · reports · tickets · trash · exporter</text>
+
+        <rect x="20" y="170" width="200" height="40" rx="5" class="box"/>
+        <text x="120" y="194" text-anchor="middle" class="lbl">SQLite</text>
+
+        <rect x="480" y="170" width="200" height="40" rx="5" class="box"/>
+        <text x="580" y="194" text-anchor="middle" class="lbl">CSV / Excel / PDF</text>
+
+        <path d="M120,70 L120,95" class="arrow"/>
+        <path d="M120,145 L120,170" class="arrow"/>
+        <path d="M580,145 L580,170" class="arrow"/>
+      </svg>
+    </div>
+
+    <ul class="module-list">
+      <li><span class="mod-name">inventory.py</span><span class="mod-desc">Ingredients, stock levels, recipe cost-to-make</span></li>
+      <li><span class="mod-name">pricing.py</span><span class="mod-desc">Margin analysis, price flexibility, scenario testing</span></li>
+      <li><span class="mod-name">sales.py</span><span class="mod-desc">Daily sales logging by product/location, weekly rollups</span></li>
+      <li><span class="mod-name">reports.py</span><span class="mod-desc">Weekly business summaries, best/worst performers, trends</span></li>
+      <li><span class="mod-name">tickets.py</span><span class="mod-desc">IT tickets — Incident/Service Request, resolution-time metrics</span></li>
+      <li><span class="mod-name">trash.py</span><span class="mod-desc">Soft-delete with 30-day recovery across all core data</span></li>
+      <li><span class="mod-name">exporter.py / pdf_report.py</span><span class="mod-desc">Formatted CSV, Excel, and PDF exports</span></li>
+      <li><span class="mod-name">database.py</span><span class="mod-desc">Schema + self-migrating on every startup</span></li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>IT ticketing, done properly</h2></div>
+    <p>This is the piece most directly relevant to IT support work. Tickets are split into
+       <b>Incidents</b> (something broke) and <b>Service Requests</b> (something changed or was
+       added) — the same distinction real ITSM tools use, because the two get resolved
+       differently and should be measured separately. Every ticket tracks category (Freezers,
+       POS System, GPS Tracker, Network, and others specific to the truck's actual equipment),
+       priority, and — automatically, from creation to resolution and how long it took to close.</p>
+    <p>That resolution-time metric was a deliberate design choice: it's the single number most
+       help desks are actually measured on, and building it in from the start meant the system
+       produces a real, honest number rather than an estimate reconstructed after the fact.</p>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>Engineering details worth mentioning</h2></div>
+    <ul>
+      <li><b>Self-migrating schema.</b> Every page checks and upgrades the database on load, so
+          new features (like the ticket-type field or soft-delete columns) roll out to an existing
+          database automatically, with no manual migration step.</li>
+      <li><b>Soft-delete with recovery.</b> Deleting an ingredient, product, sale, or ticket moves
+          it to a Trash view instead of removing it — restorable for 30 days, then purged
+          automatically, including correct handling of foreign-key relationships on permanent
+          deletion.</li>
+      <li><b>Cost accounting that reflects reality.</b> Ingredient costs flow through to recipe
+          cost-to-make automatically; a scenario-testing tool lets the business ask "what if this
+          ingredient's price rises 20%?" before it happens, not after; and waste/spoilage is
+          logged separately from sales so it doesn't distort revenue.</li>
+      <li><b>Three export formats.</b> Every report is available as CSV, formatted Excel
+          (openpyxl, with currency formatting and styled headers), and a designed PDF
+          (ReportLab) suitable for printing or sharing.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>Status</h2></div>
+    <p><span class="chip chip-active">Active</span> &nbsp; In daily use by the business since 2024,
+       under continued development.</p>
+  </section>
+
+  <div style="padding: 8px 0 40px 0;">
+    <a href="../index.html" class="back-link">← Back to résumé</a>
+  </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Soccer Transfer Analyzer — Dennis Sanchez</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Source+Sans+3:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+<div class="wrap">
+
+  <div style="padding-top: 32px;">
+    <a href="../index.html" class="back-link">← Back to résumé</a>
+  </div>
+
+  <header class="detail-hero">
+    <div class="eyebrow">project · log #003</div>
+    <h1>Soccer Transfer Analyzer</h1>
+    <p class="tagline">A scouting-support tool that turns a player's statistical profile into a
+       market-value estimate and a talent projection — built to help spot undervalued players
+       before a deal is made.</p>
+    <div class="tag-row" style="margin-top:18px;">
+      <span class="tag">Python</span>
+      <span class="tag">Pandas</span>
+      <span class="tag">Scikit-learn</span>
+      <span class="tag">Predictive modeling</span>
+    </div>
+  </header>
+
+  <section>
+    <div class="section-head"><h2>The problem</h2></div>
+    <p>Transfer decisions in soccer are high-stakes and often driven as much by reputation and
+       headlines as by on-field production. Scouts and analysts need a fast way to check whether
+       a player's actual statistical output supports the price being discussed and to surface
+       players who are producing well above what their current valuation suggests.</p>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>How it works</h2></div>
+    <ul>
+      <li><b>Statistical profile.</b> Player performance data (appearances, goal involvement,
+          per-90 metrics, and position-relevant stats) is cleaned and structured with pandas into
+          a comparable profile per player.</li>
+      <li><b>Value estimation.</b> A Scikit-learn model is trained to relate statistical output to
+          market value, learning the relationship between performance and price across the
+          dataset rather than relying on reputation alone.</li>
+      <li><b>Talent projection.</b> The same statistical profile feeds a prediction of likely
+          future performance, giving a forward-looking view rather than just a snapshot of current
+          form.</li>
+      <li><b>Scout-facing output.</b> The end result is a ranked comparison: predicted value versus
+          actual asking price, so the players worth a closer look — statistically productive,
+          priced below what the model expects — stand out immediately.</li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>Why this approach</h2></div>
+    <p>The goal wasn't to replace scouting judgment, but to give it a faster, evidence-based
+       starting point the same instinct behind the ticketing and reporting work elsewhere in
+       this portfolio: turn scattered numbers into a system that answers a specific, practical
+       question directly.</p>
+  </section>
+
+  <section>
+    <div class="section-head"><h2>Status</h2></div>
+    <p><span class="chip chip-past">In development</span> &nbsp; Not yet published to a public
+       repository happy to walk through the code and methodology directly.</p>
+  </section>
+
+  <div style="padding: 8px 0 40px 0;">
+    <a href="../index.html" class="back-link">← Back to résumé</a>
+  </div>
+
+</div>
+
+</body>
+</html>

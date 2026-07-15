@@ -1,0 +1,327 @@
+/* ===================================================================
+   Dennis Sanchez — Portfolio / Enhanced Résumé
+   Design tokens
+   =================================================================== */
+:root {
+  --paper: #EFF1EE;
+  --surface: #FFFFFF;
+  --ink: #171A1F;
+  --muted: #5B6169;
+  --primary: #2B3A67;      /* deep indigo - links, primary actions */
+  --accent: #A63446;       /* muted wine - sparing, key emphasis only */
+  --border: #DBDFDA;
+  --status-active: #2F7D5C;   /* semantic: current/active */
+  --status-past: #8B9088;     /* semantic: past/resolved */
+  --status-active-bg: #E3EFE9;
+  --status-past-bg: #ECEDEB;
+
+  --font-display: 'Manrope', sans-serif;
+  --font-body: 'Source Sans 3', sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  --max-width: 780px;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation: none !important; transition: none !important; }
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+a:hover, a:focus-visible {
+  border-bottom-color: currentColor;
+}
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+.wrap {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--ink);
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+/* ---------------- Eyebrow / status chip system -------------------
+   The one signature device: every section and entry gets a small
+   monospace status chip, borrowed from the ticketing-system vernacular
+   that runs through Dennis's actual work (IT tickets, log entries).
+   ------------------------------------------------------------------ */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+.chip::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.chip-active {
+  background: var(--status-active-bg);
+  color: var(--status-active);
+}
+.chip-past {
+  background: var(--status-past-bg);
+  color: var(--status-past);
+}
+
+.stat-chip {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 6px 12px;
+}
+.stat-chip b { color: var(--accent); }
+
+/* ---------------- Hero ---------------- */
+.hero {
+  padding: 72px 0 48px 0;
+  border-bottom: 1px solid var(--border);
+}
+.hero .eyebrow { margin-bottom: 10px; }
+.hero h1 {
+  font-size: clamp(2.1rem, 5vw, 2.8rem);
+}
+.hero .tagline {
+  font-family: var(--font-body);
+  font-size: 1.15rem;
+  color: var(--muted);
+  margin-top: 8px;
+  max-width: 46ch;
+}
+.hero .stats-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 28px 0;
+}
+.hero .contact-row {
+  display: flex;
+  gap: 18px;
+  flex-wrap: wrap;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  margin-top: 20px;
+}
+.btn {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  padding: 10px 18px;
+  border-radius: 4px;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  background: transparent;
+}
+.btn:hover, .btn:focus-visible { background: var(--ink); color: var(--surface); border-bottom: 1px solid var(--ink); }
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: white;
+}
+.btn-primary:hover, .btn-primary:focus-visible { background: #8B2B3A; border-color: #8B2B3A; color: white; }
+
+/* ---------------- Sections ---------------- */
+section {
+  padding: 48px 0;
+  border-bottom: 1px solid var(--border);
+}
+section:last-of-type { border-bottom: none; }
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+.section-head h2 { font-size: 1.5rem; }
+
+/* ---------------- Experience log entries ---------------- */
+.entry {
+  padding: 20px 0;
+  border-top: 1px solid var(--border);
+}
+.entry:first-child { border-top: none; padding-top: 0; }
+.entry-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.entry-title {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+.entry-org {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.entry-dates {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.entry ul {
+  margin: 12px 0 0 0;
+  padding-left: 20px;
+}
+.entry li { margin-bottom: 6px; }
+
+/* ---------------- Project cards ---------------- */
+.project-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 24px;
+  margin-bottom: 20px;
+}
+.project-card h3 { font-size: 1.2rem; margin-bottom: 6px; }
+.project-card .project-sub {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 12px;
+}
+.project-card p { margin: 10px 0; }
+.tag-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 14px 0;
+}
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--primary);
+  background: #EAECF3;
+  padding: 3px 8px;
+  border-radius: 3px;
+}
+.project-metrics {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin: 16px 0;
+  padding: 14px 0;
+  border-top: 1px dashed var(--border);
+  border-bottom: 1px dashed var(--border);
+}
+.project-metrics div { font-family: var(--font-mono); font-size: 0.82rem; color: var(--muted); }
+.project-metrics b { display: block; font-size: 1.3rem; color: var(--ink); font-family: var(--font-display); }
+
+/* ---------------- Skills ---------------- */
+.skill-group { margin-bottom: 18px; }
+.skill-group .label {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 8px;
+}
+.skill-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.skill-chip {
+  font-size: 0.88rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 5px 11px;
+}
+
+/* ---------------- Footer ---------------- */
+footer {
+  padding: 32px 0 60px 0;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+/* ---------------- Deep-dive project pages ---------------- */
+.back-link { font-family: var(--font-mono); font-size: 0.85rem; }
+.detail-hero { padding: 48px 0 32px 0; border-bottom: 1px solid var(--border); }
+.detail-hero h1 { font-size: clamp(1.8rem, 4vw, 2.3rem); margin-top: 10px; }
+.detail-hero .tagline { color: var(--muted); font-size: 1.05rem; margin-top: 10px; max-width: 60ch; }
+
+.diagram-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 20px;
+  margin: 24px 0;
+  overflow-x: auto;
+}
+
+.module-list { list-style: none; padding: 0; margin: 0; }
+.module-list li {
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  padding: 8px 0;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.module-list li:first-child { border-top: none; }
+.module-list .mod-name { color: var(--ink); }
+.module-list .mod-desc { color: var(--muted); text-align: right; }
+
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .hero { padding: 48px 0 32px 0; }
+  .entry-head { flex-direction: column; }
+  .module-list li { flex-direction: column; gap: 2px; }
+  .module-list .mod-desc { text-align: left; }
+}
